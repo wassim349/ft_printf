@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: wgourmat <wgourmat@student.42.fr>          +#+  +:+       +#+        */
+/*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:50:43 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/17 16:18:29 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/19 06:36:16 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,8 @@
 #include <stdarg.h>
 #include <unistd.h>
 
-int	ft_printf(const char *, ...);
+int	ft_printf(const char *format, ...);
+int	ft_putchar(char c);
 
 #endif
 
