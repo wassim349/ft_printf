@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: wgourmat <wgourmat@student.42.fr>          +#+  +:+       +#+        */
+/*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:50:43 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/20 03:34:16 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/20 19:01:02 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,12 @@
 int	ft_printf(const char *format, ...);
 int	ft_putchar(char c);
 int	ft_send(const char format, va_list *args);
+int	ft_putstr(char *str);
+int	ft_putnbr(int nb);
+int	ft_putnbrbase(unsigned int num, char *base);
+int	ft_putunsigned(int nb);
+int	ft_strlen(char *str);
+
 
 #endif
 
