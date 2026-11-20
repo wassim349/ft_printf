@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: wgourmat <files.autoSave>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 02:37:23 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/19 06:48:32 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/20 03:36:41 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf.h"
+#include "ft_printf.h"
 // Dans les fonctions qui appellent ft_putchar (ft_putstr, ft_putnbr, ft_putnbr_base)
 // À chaque appel, vérifie le résultat : s’il vaut -1, tu retournes -1 tout de suite,
 //  sans continuer. Sinon, tu l’ajoutes à ton compteur local.
@@ -55,15 +55,17 @@ int	ft_printf(const char *format, ...)
 			va_end(args);
 			return (-1);
 		}
+		i++;
+		count += out;
 	}
 	va_end (args);
 	return (count);
 }
 
-#include <stdio.h>
+// #include <stdio.h>
 
-int	main()
-{
-	ft_printf("%c", 'c');
-	printf("%c", 'c');
-}
+// // int	main()
+// // {
+// // 	// ft_printf("%c", 'c');
+// // 	printf("%c", 'c');
+// // }
