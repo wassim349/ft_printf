@@ -6,7 +6,7 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 02:37:19 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/20 19:01:30 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/20 20:48:57 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,34 +26,52 @@ int	ft_putnbr(int nb)
 {
 	long num;
 	int	out;
+	int	temp;
 
+	temp = 0;
+	out = 0;
 	num = nb;
-	if (nb < 0)
+	if (num < 0)
 	{
-		ft_putchar('-');
+		temp = ft_putchar('-');
+		if (temp == -1)
+			return (-1);
 		num = -num;
+		out += temp;
 	}
-	if (nb > 9)
-		ft_putnbr(nb / 10);
-	out = ft_putchar((nb % 10) + '0');
-	return (out);
+	if (num > 9)
+	{
+		temp = ft_putnbr(num / 10);
+		if (temp == -1)
+			return (-1);
+	}
+	out += temp;
+	temp = ft_putchar((num % 10) + '0');
+	if (temp == -1)
+		return (-1);
+	return (out + temp);
 }
 
-int	ft_putunsigned(int nb)
+int	ft_putunsigned(unsigned int nb)
 {
 	unsigned long num;
 	int	out;
+	int	temp;
 
 	num = nb;
-	if (nb < 0)
+	out = 0;
+	temp = 0;
+	if (num > 9)
 	{
-		ft_putchar('-');
-		num = -num;
+		temp = ft_putunsigned(num / 10);
+		if (temp == -1)
+			return (-1);
+		out += temp;
 	}
-	if (nb > 9)
-		ft_putnbr(nb / 10);
-	out = ft_putchar((nb % 10) + '0');
-	return (out);
+	temp = ft_putchar((num % 10) + '0');
+	if (temp == -1)
+		return (-1);
+	return (out + temp);
 }
 
 int	ft_putnbrbase(unsigned int num, char *base)
@@ -71,5 +89,28 @@ int	ft_putnbrbase(unsigned int num, char *base)
 	if (num >= length)
 		out = out + ft_putnbrbase(num / length, base);
 	out = out + ft_putchar(base[num % length]);
+	return (out);
+}
+
+int	ft_putnbrbaselong(unsigned long num, char *base)
+{
+	unsigned long	length;
+	int				out;
+	int				temp;
+
+	temp = 0;
+	out = 0;
+	length = ft_strlen(base);
+	if (num >= length)
+	{
+		temp = temp + ft_putnbrbaselong(num / length, base);
+		if (temp == -1)
+			return (-1);
+		out += temp;
+	}
+	temp = ft_putchar(base[num % length]);
+	if (temp == -1)
+		return (-1);
+	out += temp;
 	return (out);
 }

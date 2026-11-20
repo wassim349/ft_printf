@@ -6,7 +6,7 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 02:37:16 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/20 19:13:47 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/20 20:24:35 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,21 +26,34 @@ int	ft_putstr(char *str)
 	int	i;
 	int	out;
 
+	if (!str)
+		return (write(1, "(null)", 6));
 	i = 0;
+	out = 0;
 	while (str[i])
 	{
 		out = ft_putchar(str[i]);
+		if (out == -1)
+			return (-1);
 		i++;
 	}
-	return (out);
+	return (i);
 }
 
-int	printadress(void *ptr)
+int	ft_printadress(void *ptr)
 {
-	int	p;
+	unsigned long p;
+	int out;
+	int	gr;
 
-	p = (int)ptr;
+	p = (unsigned long)ptr;
 	if (!ptr)
-		return (- 1);
-	
+		return (write(1, "(nil)", 5));
+	gr = ft_putstr("0x");
+	if (gr == -1)
+		return (-1);
+	out = ft_putnbrbaselong(p, "0123456789abcdef");
+	if (out == -1)
+		return (-1);
+	return (out + 2);
 }
