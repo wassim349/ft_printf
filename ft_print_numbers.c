@@ -6,7 +6,7 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 02:37:19 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/20 20:48:57 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/23 14:56:49 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,27 +17,26 @@ int	ft_strlen(char *str)
 	int	i;
 
 	i = 0;
-	while(str[i])
+	while (str[i])
 		i++;
-	return(i);
+	return (i);
 }
 
 int	ft_putnbr(int nb)
 {
-	long num;
-	int	out;
-	int	temp;
+	long	num;
+	int		out;
+	int		temp;
 
 	temp = 0;
 	out = 0;
 	num = nb;
 	if (num < 0)
 	{
-		temp = ft_putchar('-');
-		if (temp == -1)
+		if (ft_putchar('-') == -1)
 			return (-1);
 		num = -num;
-		out += temp;
+		out = 1;
 	}
 	if (num > 9)
 	{
@@ -54,9 +53,9 @@ int	ft_putnbr(int nb)
 
 int	ft_putunsigned(unsigned int nb)
 {
-	unsigned long num;
-	int	out;
-	int	temp;
+	unsigned long	num;
+	int				out;
+	int				temp;
 
 	num = nb;
 	out = 0;
@@ -81,11 +80,6 @@ int	ft_putnbrbase(unsigned int num, char *base)
 
 	out = 0;
 	length = ft_strlen(base);
-	// if(num < 0)
-	// {
-	// 	ft_putchar('-');
-	// 	num = -num;
-	// }
 	if (num >= length)
 		out = out + ft_putnbrbase(num / length, base);
 	out = out + ft_putchar(base[num % length]);

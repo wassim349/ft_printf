@@ -6,7 +6,7 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 02:37:16 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/20 20:24:35 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/23 14:52:17 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,9 @@ int	ft_putstr(char *str)
 
 int	ft_printadress(void *ptr)
 {
-	unsigned long p;
-	int out;
-	int	gr;
+	unsigned long	p;
+	int				out;
+	int				gr;
 
 	p = (unsigned long)ptr;
 	if (!ptr)
