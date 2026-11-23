@@ -6,7 +6,7 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 02:37:19 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/23 14:56:49 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/23 18:15:08 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,13 +77,20 @@ int	ft_putnbrbase(unsigned int num, char *base)
 {
 	unsigned int	length;
 	int				out;
+	int				temp;
 
 	out = 0;
 	length = ft_strlen(base);
 	if (num >= length)
-		out = out + ft_putnbrbase(num / length, base);
-	out = out + ft_putchar(base[num % length]);
-	return (out);
+	{
+		out = ft_putnbrbase(num / length, base);
+		if (out == -1)
+			return (-1);
+	}
+	temp = ft_putchar(base[num % length]);
+	if (temp == -1)
+		return (-1);
+	return (out + temp);
 }
 
 int	ft_putnbrbaselong(unsigned long num, char *base)
