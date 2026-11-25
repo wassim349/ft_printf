@@ -6,7 +6,7 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:50:43 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/23 15:09:24 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/25 11:20:40 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	ft_putstr(char *str);
 int	ft_putnbr(int nb);
 int	ft_putnbrbase(unsigned int num, char *base);
 int	ft_putunsigned(unsigned int nb);
-int	ft_strlen(char *str);
+long	ft_strlen(char *str);
 int	ft_putnbrbaselong(unsigned long num, char *base);
 int	ft_printadress(void *ptr);
 

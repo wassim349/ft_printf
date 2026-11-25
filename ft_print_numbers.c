@@ -6,15 +6,15 @@
 /*   By: wgourmat <wgourmat@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 02:37:19 by wgourmat          #+#    #+#             */
-/*   Updated: 2026/11/23 18:15:08 by wgourmat         ###   ########.fr       */
+/*   Updated: 2026/11/25 11:19:46 by wgourmat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_strlen(char *str)
+long	ft_strlen(char *str)
 {
-	int	i;
+	long	i;
 
 	i = 0;
 	while (str[i])
